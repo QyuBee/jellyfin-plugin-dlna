@@ -3,7 +3,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 
-namespace Jellyfin.Plugin.Dlna.Filter;
+namespace Jellyfin.Plugin.Dlna.UrlFix;
 
 /// <summary>
 /// Restores the query string of DLNA stream requests sent by renderers that

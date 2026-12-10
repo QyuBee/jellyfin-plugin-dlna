@@ -2,7 +2,7 @@ using System;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 
-namespace Jellyfin.Plugin.Dlna.Filter;
+namespace Jellyfin.Plugin.Dlna.UrlFix;
 
 /// <summary>
 /// Registers <see cref="DlnaUrlMiddleware"/> ahead of the Jellyfin pipeline, so that
