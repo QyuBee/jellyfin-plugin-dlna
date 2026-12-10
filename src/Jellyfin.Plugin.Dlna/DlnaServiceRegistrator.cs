@@ -5,6 +5,7 @@ using System.Net.Http;
 using System.Text;
 using Jellyfin.Plugin.Dlna.ConnectionManager;
 using Jellyfin.Plugin.Dlna.ContentDirectory;
+using Jellyfin.Plugin.Dlna.Filter;
 using Jellyfin.Plugin.Dlna.Localization;
 using Jellyfin.Plugin.Dlna.Main;
 using Jellyfin.Plugin.Dlna.MediaReceiverRegistrar;
@@ -14,9 +15,9 @@ using Jellyfin.Plugin.Dlna.Ssdp;
 using MediaBrowser.Common.Net;
 using MediaBrowser.Controller;
 using MediaBrowser.Controller.Plugins;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Microsoft.AspNetCore.Hosting;
 using Rssdp.Infrastructure;
 
 namespace Jellyfin.Plugin.Dlna;

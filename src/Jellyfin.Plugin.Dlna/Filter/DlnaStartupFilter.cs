@@ -1,31 +1,22 @@
+using System;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
-using System;
 
-namespace Jellyfin.Plugin.Dlna
-{
+namespace Jellyfin.Plugin.Dlna.Filter;
+
 /// <summary>
-/// Startup filter to register the DLNA URL middleware.
+/// Registers <see cref="DlnaUrlMiddleware"/> ahead of the Jellyfin pipeline, so that
+/// the query string is restored before routing and model binding.
 /// </summary>
 public class DlnaStartupFilter : IStartupFilter
 {
-    /// <summary>
-    /// Cette méthode est appelée par le framework ASP.NET Core au démarrage
-    /// </summary>
-    /// <param name="next"></param>
-    /// <returns></returns>
+    /// <inheritdoc />
     public Action<IApplicationBuilder> Configure(Action<IApplicationBuilder> next)
     {
         return builder =>
         {
-            // 1. On injecte notre middleware personnalisé en premier
             builder.UseMiddleware<DlnaUrlMiddleware>();
-
-            // 2. On appelle 'next' pour continuer la configuration 
-            // des autres middlewares (ceux de Jellyfin)
             next(builder);
         };
     }
-}
-
 }

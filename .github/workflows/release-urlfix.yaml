@@ -1,0 +1,36 @@
+name: Build and release (URL encoding fix)
+
+on:
+  push:
+    branches:
+      - fix/dlna-url-encoding-v14
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Build plugin zip
+        run: |
+          pipx install jprm
+          mkdir -p artifacts
+          jprm --verbosity=debug plugin build . --output artifacts
+          ls -l artifacts
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip=$(ls artifacts/*.zip)
+          md5sum "$zip" | tee artifacts/md5.txt
+          tag="v14.0.0.1-urlfix"
+          gh release delete "$tag" --yes --cleanup-tag || true
+          gh release create "$tag" "$zip" artifacts/md5.txt \
+            --target "$GITHUB_SHA" \
+            --title "DLNA 14.0.0.1 (encoded ? fix)" \
+            --notes "Official DLNA plugin v14 + restore the query string of stream URLs whose ? is percent-encoded (jellyfin/jellyfin-plugin-dlna#25, fix by @franckbrun). MD5 in md5.txt."
