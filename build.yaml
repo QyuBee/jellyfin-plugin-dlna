@@ -1,7 +1,7 @@
 name: "DLNA"
 guid: "33EBA9CD-7DA1-4720-967F-DD7DAE7B74A1"
 imageUrl: "https://repo.jellyfin.org/releases/plugin/images/jellyfin-plugin-dlna.png"
-version: "14.0.0.1"
+version: "14.0.0.2"
 targetAbi: "12.1.0.0"
 framework: "net10.0"
 owner: "jellyfin"

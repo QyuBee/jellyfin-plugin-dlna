@@ -28,9 +28,9 @@ jobs:
         run: |
           zip=$(ls artifacts/*.zip)
           md5sum "$zip" | tee artifacts/md5.txt
-          tag="v14.0.0.1-urlfix"
+          tag="v14.0.0.2-urlfix"
           gh release delete "$tag" --yes --cleanup-tag || true
           gh release create "$tag" "$zip" artifacts/md5.txt \
             --target "$GITHUB_SHA" \
-            --title "DLNA 14.0.0.1 (encoded ? fix)" \
-            --notes "Official DLNA plugin v14 + restore the query string of stream URLs whose ? is percent-encoded (jellyfin/jellyfin-plugin-dlna#25, fix by @franckbrun). MD5 in md5.txt."
+            --title "DLNA 14.0.0.2 (encoded ? fix)" \
+            --notes "Official DLNA plugin v14 + restore the query string of stream URLs whose ? is percent-encoded (jellyfin/jellyfin-plugin-dlna#25, fix by @franckbrun), built against Jellyfin 12.1.0 like the official zip (runs on any 12.x server from 12.1). MD5 in md5.txt."
